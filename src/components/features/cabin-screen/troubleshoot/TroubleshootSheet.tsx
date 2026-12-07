@@ -6,8 +6,9 @@ import { Button, type ButtonProps } from "@heroui/react";
 import { useEffect, useRef, useState } from "react";
 import { BottomSheet, type BottomSheetContentProps } from "@/components/ui/BottomSheet";
 
-// The tile's outline and label color. Neutral reports, accent reaches Support, danger is the
-// emergency line. Outlined rather than filled so none of the three reads as the screen's main action.
+// The tile's outline and label color. Neutral calls Support, accent leads into resolving the
+// issue, danger is the emergency line. Outlined rather than filled so none of the three reads as
+// the screen's main action.
 const tone = {
   default: "",
   accent: "border-accent text-accent",
@@ -16,23 +17,39 @@ const tone = {
 
 type ActionTileProps = Omit<ButtonProps, "variant"> & {
   tone?: keyof typeof tone;
+  /** A muted line under the label that says what the tile does. */
+  description?: string;
 };
 
-// A large outlined tile, sized for a moving car rather than a toolbar.
-function ActionTile({ tone: t = "default", className, ...props }: ActionTileProps) {
+// A large outlined tile, sized for a moving car rather than a toolbar. The label takes the tile's
+// tone; the description under it stays muted.
+function ActionTile({
+  tone: t = "default",
+  description,
+  className,
+  children,
+  ...props
+}: ActionTileProps) {
   return (
     <Button
       variant="outline"
       size="lg"
       className={[
-        "h-40 w-full border-2 px-6 text-caption font-normal text-balance whitespace-normal",
+        "h-40 w-full flex-col gap-4 border-2 px-6 text-caption font-normal text-balance whitespace-normal",
         tone[t],
         className,
       ]
         .filter(Boolean)
         .join(" ")}
       {...props}
-    />
+    >
+      {(renderProps) => (
+        <>
+          {typeof children === "function" ? children(renderProps) : children}
+          {description && <span className="text-label text-muted">{description}</span>}
+        </>
+      )}
+    </Button>
   );
 }
 
@@ -53,6 +70,7 @@ function Hold911Tile({ onCall }: { onCall?: () => void }) {
   return (
     <ActionTile
       tone="danger"
+      description="In an Emergency"
       aria-label={calling ? "Calling 911" : "Hold to call 911"}
       data-holding={holding || undefined}
       data-done={calling || undefined}
@@ -80,7 +98,7 @@ function Hold911Tile({ onCall }: { onCall?: () => void }) {
 /** One column per issue tile, up to three. */
 const COLS = ["grid-cols-1", "grid-cols-2", "grid-cols-3"];
 
-export const rideIssues = ["Waymo is stuck", "Waymo seems lost", "Other issue"] as const;
+export const rideIssues = ["Waymo is stopped", "Waymo is lost", "Other issue"] as const;
 export type RideIssue = (typeof rideIssues)[number];
 
 export const stuckReasons = ["Obstacles ahead", "Call support"] as const;
@@ -94,12 +112,12 @@ export type TroubleshootSheetProps = Omit<BottomSheetContentProps, "children"> &
   issues?: readonly RideIssue[];
   onReport?: () => void;
   onReportIssue?: (issue: RideIssue) => void;
-  /** "Waymo is stuck" goes straight to something else (the caller closes the sheet) instead of
+  /** "Waymo is stopped" goes straight to something else (the caller closes the sheet) instead of
    *  asking the follow-up question. */
   skipStuckReasons?: boolean;
-  /** The rider's answer to the follow-up question after "Waymo is stuck". */
+  /** The rider's answer to the follow-up question after "Waymo is stopped". */
   onStuckReason?: (reason: StuckReason) => void;
-  /** The rider's answer to the follow-up question after "Waymo seems lost". */
+  /** The rider's answer to the follow-up question after "Waymo is lost". */
   onLostReason?: (reason: LostReason) => void;
   onCallSupport?: () => void;
   onCallEmergency?: () => void;
@@ -153,16 +171,18 @@ function TroubleshootBody({
       <BottomSheet.Body>
         {step === "actions" && (
           <div className="grid grid-cols-3 gap-4">
+            <ActionTile description="Talk to remote agent" onPress={onCallSupport}>
+              Call support
+            </ActionTile>
             <ActionTile
+              tone="accent"
+              description="Suggest a way forward"
               onPress={() => {
                 setStep("report");
                 onReport?.();
               }}
             >
-              Troubleshoot
-            </ActionTile>
-            <ActionTile tone="accent" onPress={onCallSupport}>
-              Call support
+              Resolve an issue
             </ActionTile>
             <Hold911Tile onCall={onCallEmergency} />
           </div>
@@ -173,8 +193,8 @@ function TroubleshootBody({
               <ActionTile
                 key={issue}
                 onPress={() => {
-                  if (issue === "Waymo is stuck" && !skipStuckReasons) setStep("stuck");
-                  if (issue === "Waymo seems lost") setStep("lost");
+                  if (issue === "Waymo is stopped" && !skipStuckReasons) setStep("stuck");
+                  if (issue === "Waymo is lost") setStep("lost");
                   onReportIssue?.(issue);
                 }}
               >

@@ -1,7 +1,7 @@
 "use client";
 
 // CabinScreen.Reroute: what the rider sees while the car finds another way, after they reported
-// "Waymo seems lost" and picked "Try another path" in Troubleshoot. A split view over the left
+// "Waymo is lost" and picked "Try another path" in Troubleshoot. A split view over the left
 // half, like Diagnosis. While the car works out the route ("rerouting") the 3D map shows on the
 // right. Then a flat street map takes over the right side to show the new route next to the old
 // one, and the panel asks the rider to confirm it ("overview"). It all goes away when the car

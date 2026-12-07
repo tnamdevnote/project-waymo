@@ -145,7 +145,7 @@ export function RideMenu({
   const onCall = state.support !== null;
   const passing = state.pass !== null && state.pass.stage !== "going";
   const diagnosing = state.diagnosis !== null || passing || state.reroute !== null || onCall;
-  // Behind the fire truck, not yet round it: "Waymo is stuck" scans and offers the ways past.
+  // Behind the fire truck, not yet round it: "Waymo is stopped" scans and offers the ways past.
   const canPickPath =
     state.world.blocked && state.course === state.world.loop && state.detour === null;
   // Looping offers the same Pass panel while still circling its block, with nothing in the way:
@@ -270,7 +270,7 @@ export function RideMenu({
             skipStuckReasons={canPass}
             onReportIssue={(issue) => {
               if (issue === "Other issue") callSupport();
-              if (issue === "Waymo is stuck" && canPass) {
+              if (issue === "Waymo is stopped" && canPass) {
                 setSheetOpen(false);
                 actions.startPass();
               }

@@ -1,6 +1,6 @@
 "use client";
 
-// CabinScreen.Pass: getting past the fire truck, after the rider reports "Waymo is stuck" in the
+// CabinScreen.Pass: getting past the fire truck, after the rider reports "Waymo is stopped" in the
 // Stalled scenario (docs/decisions/firetruck-stuck.md). Looping shows the same panel with no truck:
 // the car pulls up, and either choice takes it off the block. A split view over the left of the map:
 // the car scans the road ahead, then says it will pass on the left and counts down to doing it.

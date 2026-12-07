@@ -68,7 +68,7 @@ export type DiagnosisStage = "scanning" | "detected" | "reviewing" | "resolving"
 export type PassWay = "bypass" | "detour";
 
 /**
- * Getting past the fire truck, after "Waymo is stuck" in the Stalled scenario (see
+ * Getting past the fire truck, after "Waymo is stopped" in the Stalled scenario (see
  * docs/decisions/firetruck-stuck.md). Looping runs the same stages with no truck. "scanning": the car checks the road ahead. "choosing": it
  * proposes the bypass and counts down to taking it; the rider can go now or pick the detour.
  * `focus` is the way the rider is pointing at, so the map can light its arrow. "going": the car
@@ -88,7 +88,7 @@ const PASS_SCAN_MS = 3500;
 const PASS_GOING_MS = 5000;
 
 /**
- * The car is finding another way, after the rider reported "Waymo seems lost" and picked
+ * The car is finding another way, after the rider reported "Waymo is lost" and picked
  * "Try another path". Not the same as diagnosis: nothing is being diagnosed, the car just plans a
  * different street. "rerouting": working it out, in the split view. "overview": a flat street
  * map shows the new route next to the old one, and waits for the rider to confirm. Then the car

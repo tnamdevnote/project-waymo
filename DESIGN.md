@@ -55,7 +55,7 @@ const sidewalk = "#ebeaee";
 
 ## Typography
 
-Five sizes exist: `text-display` 96, `text-title` 60, `text-heading` 36, `text-body` 30, `text-caption` 24. Nothing else. Never use Tailwind's `text-sm`…`text-9xl` or `text-[..px]`. Nothing goes under 24px, because the rider reads it from the back seat.
+Six sizes exist: `text-display` 96, `text-title` 60, `text-heading` 36, `text-body` 30, `text-caption` 24, `text-label` 16. Nothing else. Never use Tailwind's `text-sm`…`text-9xl` or `text-[..px]`. Nothing goes under 24px except `text-label`, because the rider reads it from the back seat.
 
 ```
 Which size?
@@ -63,7 +63,8 @@ Which size?
  ├── Label of the single biggest button → text-title
  ├── Screen heading, greeting → text-heading
  ├── Content: addresses, sentences → text-body
- └── Labels, metadata, button text, legal → text-caption
+ ├── Labels, metadata, button text, legal → text-caption
+ └── Secondary line under a tile's caption, always muted → text-label (never alone, never the only label)
 ```
 
 Weights: 400 and 500 only (Poppins is loaded with only those). Sizes already carry their weight; add `font-medium` only to emphasize a caption label. Never `font-bold` or `font-semibold`; they render a faux bold.

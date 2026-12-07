@@ -495,7 +495,7 @@ export function carSpot(car: TrafficCar, out: THREE.Vector3) {
 export const loop = buildLoop();
 
 /**
- * The way the car goes after the rider asks it to try another path ("Waymo seems lost"):
+ * The way the car goes after the rider asks it to try another path ("Waymo is lost"):
  * straight on at the corner where `loop` turns right, round the block to the north, and back
  * down the same east street. Starts at the same point and runs the same first leg, so a car
  * on that leg is at the same distance on both, and the stop behind the fire truck is the same.

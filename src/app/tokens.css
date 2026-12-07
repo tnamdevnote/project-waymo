@@ -123,7 +123,8 @@
     0 1px 2px oklch(0% 0 0 / 0.08), 0 8px 24px -8px var(--accent); /* the one primary action; glows in accent */
 
   /*
-   * Cabin type scale: Medium for headings, Regular for text, nothing under 24px.
+   * Cabin type scale: Medium for headings, Regular for text, nothing under 24px except
+   * text-label, the secondary line under a tile's caption.
    * Tight tracking on display sizes only.
    */
   --text-display: 6rem; /* 96 */
@@ -150,4 +151,9 @@
   --text-caption--line-height: 1.35;
   --text-caption--letter-spacing: 0em;
   --text-caption--font-weight: 400;
+
+  --text-label: 1rem; /* 16 */
+  --text-label--line-height: 1.35;
+  --text-label--letter-spacing: 0em;
+  --text-label--font-weight: 400;
 }

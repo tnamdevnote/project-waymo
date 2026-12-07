@@ -27,9 +27,11 @@ export type ThinkingBubbleContentProps = Omit<TooltipContentProps, "showArrow" |
 
 // The cloud is a big circle with a smaller puff fused to its lower-left, the side facing the
 // anchor. Both are drawn twice: first with the shadow, then a plain fill on top. The fills cover
-// the shadow where the circles overlap, so the cloud reads as one shape with one shadow.
-const CLOUD = "pointer-events-none absolute top-0 right-0 size-44 rounded-full bg-overlay";
-const PUFF = "pointer-events-none absolute top-30 left-1 size-16 rounded-full bg-overlay";
+// the shadow where the circles overlap, so the cloud reads as one shape with one shadow. The cloud
+// is half see-through so the map shows behind it; the glyph on top stays opaque. The big circle
+// is just wider than the size-32 glyph, so the white rim around it stays thin.
+const CLOUD = "pointer-events-none absolute top-0 right-0 size-36 rounded-full bg-overlay";
+const PUFF = "pointer-events-none absolute top-25 left-1 size-13 rounded-full bg-overlay";
 
 /**
  * The cloud. Defaults put it above and to the right of the anchor, with the puff just past it.
@@ -50,16 +52,20 @@ function Content({
       placement={placement}
       offset={offset}
       className={cx(
-        "thinking-bubble relative size-46 max-w-none rounded-none bg-transparent p-0 text-overlay-foreground shadow-none select-none",
+        "thinking-bubble relative size-38 max-w-none rounded-none bg-transparent p-0 text-overlay-foreground shadow-none select-none",
         className,
       )}
       {...props}
     >
-      <span aria-hidden className={cx(CLOUD, "shadow-float")} />
-      <span aria-hidden className={cx(PUFF, "shadow-float")} />
-      <span aria-hidden className={CLOUD} />
-      <span aria-hidden className={PUFF} />
-      <div className="absolute top-0 right-0 grid size-44 place-items-center">{children}</div>
+      {/* One layer, so the 50% applies to the cloud as a whole: the overlap doesn't show darker
+          and the shadows stay hidden under the fills. */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 opacity-50">
+        <span className={cx(CLOUD, "shadow-float")} />
+        <span className={cx(PUFF, "shadow-float")} />
+        <span className={CLOUD} />
+        <span className={PUFF} />
+      </span>
+      <div className="absolute top-0 right-0 grid size-36 place-items-center">{children}</div>
     </Tooltip.Content>
   );
 }
