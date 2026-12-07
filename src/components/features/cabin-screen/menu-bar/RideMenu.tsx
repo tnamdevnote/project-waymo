@@ -211,9 +211,10 @@ export function RideMenu({
           </>
         )}
         {/* Pull over is the confirmation sheet's trigger, like Troubleshoot. The sheet stays
-            mounted once the car stops and the item turns into Resume ride, so it can slide out. */}
+            mounted once the car stops and the item turns into Resume ride, so it can slide out.
+            While the rider confirms a new route, Pull over sits in the Reroute panel instead. */}
         <BottomSheet isOpen={pullOverOpen} onOpenChange={setPullOverOpen}>
-          {state.driving && <MenuBar.Item>Pull over</MenuBar.Item>}
+          {state.driving && state.reroute !== "overview" && <MenuBar.Item>Pull over</MenuBar.Item>}
           <PullOverSheet
             onCancel={() => setPullOverOpen(false)}
             onConfirm={() => {
@@ -223,7 +224,7 @@ export function RideMenu({
           />
         </BottomSheet>
         {!state.driving && <MenuBar.Item onPress={actions.resume}>Resume ride</MenuBar.Item>}
-        <MenuBar.Separator />
+        {(!state.driving || state.reroute !== "overview") && <MenuBar.Separator />}
         {state.support === "connecting" && (
           <MenuBar.Item tone="danger" onPress={actions.endSupport}>
             End call
@@ -249,10 +250,7 @@ export function RideMenu({
         {diagnosing && !onCall && (
           <MenuBar.Item onPress={callSupport}>
             <HeadsetIcon />
-            {/* Per the Figma frames: "Call support" while scanning or rerouting, "Support" once detected. */}
-            {state.diagnosis === "scanning" || passing || state.reroute
-              ? "Call support"
-              : "Support"}
+            Support
           </MenuBar.Item>
         )}
         {/* The item is the sheet's trigger: it opens the sheet and gets focus back on close. The

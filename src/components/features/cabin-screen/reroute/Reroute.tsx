@@ -8,7 +8,9 @@
 // drives off.
 import { Button } from "@heroui/react";
 import { useId, useState } from "react";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { type RerouteStage, useCabinScreen } from "../CabinScreenRoot";
+import { PullOverSheet } from "../pull-over/PullOverSheet";
 import { VehicleOrb } from "../thinking-bubble/VehicleOrb";
 import { RerouteMap } from "./RerouteMap";
 
@@ -29,6 +31,7 @@ export function Reroute({ className }: RerouteProps) {
   // Keep the last stage's copy while the panel fades out.
   const [shown, setShown] = useState<RerouteStage>("rerouting");
   if (stage && stage !== shown) setShown(stage);
+  const [pullOverOpen, setPullOverOpen] = useState(false);
 
   return (
     <>
@@ -63,6 +66,7 @@ export function Reroute({ className }: RerouteProps) {
           </div>
         ) : (
           // The screen's one action: the car waits on the new route until the rider accepts it.
+          // Pull over moves here from the bar, under it, while the car is still moving.
           <div className="flex flex-col gap-4">
             <Button
               size="lg"
@@ -72,6 +76,22 @@ export function Reroute({ className }: RerouteProps) {
             >
               Confirm and resume
             </Button>
+            {/* Asks first, like Pull over on the bar. The sheet stays mounted once the car stops
+                and the button goes, so it can slide out. */}
+            <BottomSheet isOpen={pullOverOpen} onOpenChange={setPullOverOpen}>
+              {state.driving && (
+                <Button variant="secondary" size="lg" fullWidth className="h-20 text-caption">
+                  Pull over
+                </Button>
+              )}
+              <PullOverSheet
+                onCancel={() => setPullOverOpen(false)}
+                onConfirm={() => {
+                  setPullOverOpen(false);
+                  actions.pullOver();
+                }}
+              />
+            </BottomSheet>
           </div>
         )}
       </section>
